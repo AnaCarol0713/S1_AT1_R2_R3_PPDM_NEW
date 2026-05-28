@@ -9,10 +9,12 @@ import {
 } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
 
 export default function Login() {
 
     const navigation = useNavigation();
+    const route = useRoute();
 
     const [usuario, setUsuario] = useState("");
     const [senha, setSenha] = useState("");
@@ -22,7 +24,9 @@ export default function Login() {
         alert("Senha ou Usuario não preenchido");
     } else {
         alert("Efetuado com sucesso");
-        navigation.navigate("Home");
+        navigation.navigate("Home",{
+                    NomeUsuario: usuario
+                });
     }
 };
 

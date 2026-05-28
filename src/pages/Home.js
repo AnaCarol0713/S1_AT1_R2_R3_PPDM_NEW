@@ -14,8 +14,7 @@ export default function Home() {
 
    const navigation = useNavigation();
     const route = useRoute();
-
-   navigation.navigate("Home", { usuario: "" });
+    const { NomeUsuario} = route.params;
 
     return (
         
@@ -26,7 +25,7 @@ export default function Home() {
         <View style={styles.container}>
         
             <Text style={styles.titulo}>
-                Bem-vindo ao Nosso site{usuario}
+                Bem-vindo ao Nosso site {NomeUsuario}
             </Text>
             
 
@@ -84,5 +83,7 @@ const styles = StyleSheet.create({
         fontSize: 18,
         fontWeight: "bold",
     },
+
+    
 
 });
